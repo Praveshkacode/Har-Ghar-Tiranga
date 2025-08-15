@@ -1,256 +1,281 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Har Ghar Tiranga – Certificate Generator</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(to bottom, #FF9933 33.33%, white 33.33%, white 66.66%, #138808 66.66%);
-    min-height: 100vh;
-    position: relative;
-  }
-
-  /* Ashoka Chakra centered in white band */
-  .chakra {
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Har Ghar Tiranga – Certificate Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #FF9933 33.33%, white 33.33%, white 66.66%, #138808 66.66%);
+      min-height: 100vh;
+      position: relative;
+    }
+    .chakra-side {
     position: fixed;
     top: 50%;
-    left: 50%;
-    width: 120px;
-    height: 120px;
-    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    transform: translateY(-50%);
     z-index: 0;
-    opacity: 0.2;
+    opacity: 1;
   }
 
-  nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 16px;
-    background: rgba(255,255,255,0.9);
-    position: sticky;
-    top: 0;
-    z-index: 2;
-  }
-  .logo {
-    font-weight: 800;
-    font-size: 20px;
-    color: #0b3b91;
-    text-align: center;
+  .chakra-left {
+    left: 20px;
   }
 
-  main {
-    max-width: 980px;
-    margin: 24px auto;
-    padding: 0 16px 40px;
-    position: relative;
-    z-index: 1;
-    text-align: center;
+  .chakra-right {
+    right: 20px;
   }
-  h1 {
-    font-size: 28px;
-    font-weight: 800;
-    color: #0b3b91;
-    margin-bottom: 8px;
-  }
-  .tagline {
-    font-size: 15px;
-    font-weight: 500;
-    color: #444;
-    background: rgba(255,255,255,0.7);
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 8px;
-    margin-bottom: 20px;
-  }
-  .card {
-    background: #fff;
-    border: 1px solid #eee;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.05);
-  }
-  .grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-  }
-  label {
-    flex: 1 1 250px;
-    max-width: 400px;
-  }
-  label span {
-    display: block;
-    font-size: 12px;
-    color: #6b6b6b;
-    margin-bottom: 6px;
-  }
-  input[type=text] {
-    width: 100%;
-    padding: 14px 12px;
-    font-size: 16px;
-    border: 1px solid #e6dfcf;
-    border-radius: 10px;
-  }
-  input[type=text]:focus {
-    outline: none;
-    border-color: #0b3b91;
-    box-shadow: 0 0 0 3px rgba(11,59,145,.12);
-  }
-  .btn-box {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  button {
-    padding: 12px 16px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    min-width: 100px;
-  }
-  .btn { background: #0b3b91; color: #fff; }
-  .btn-ghost { background: #fff; color: #0b3b91; border: 1px solid #cfd8ee; }
-  .canvas-box {
-    margin-top: 12px;
-    padding: 10px;
-    border: 1px dashed #e6dfcf;
-    border-radius: 12px;
-    background: #fbf7ee;
-    text-align: center;
-    overflow-x: auto;
-  }
-  .hint { font-size: 12px; color: #777; }
-  footer { margin-top: 10px; font-size: 12px; color: #777; text-align: center; }
-
-  /* Responsive adjustments */
-  @media (max-width: 600px) {
-    h1 { font-size: 22px; }
-    .logo { font-size: 18px; }
-    .tagline { font-size: 13px; padding: 5px 10px; }
-    button { padding: 10px 14px; font-size: 14px; }
-  }
-</style>
-</head>
-<body>
-
-<!-- Ashoka Chakra SVG -->
-<svg class="chakra" viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="48" stroke="#000080" stroke-width="3" fill="none"/>
-  <g stroke="#000080" stroke-width="2">
-    <line x1="50" y1="2" x2="50" y2="98"/>
-    <line x1="2" y1="50" x2="98" y2="50"/>
-    <line x1="15" y1="15" x2="85" y2="85"/>
-    <line x1="85" y1="15" x2="15" y2="85"/>
-    <line x1="50" y1="2" x2="50" y2="98" transform="rotate(15,50,50)"/>
-    <line x1="50" y1="2" x2="50" y2="98" transform="rotate(30,50,50)"/>
-    <line x1="50" y1="2" x2="50" y2="98" transform="rotate(45,50,50)"/>
-    <line x1="50" y1="2" x2="50" y2="98" transform="rotate(60,50,50)"/>
-    <line x1="50" y1="2" x2="50" y2="98" transform="rotate(75,50,50)"/>
-  </g>
-</svg>
-
-<nav>
-  <div class="logo">India's 79th Independence Day</div>
-</nav>
-
-<main>
-  <h1>🇮🇳 Har Ghar Tiranga 🇮🇳</h1>
-  <div class="tagline">Celebrate Independence Day! Enter your name and proudly download your personalized certificate.</div>
-  
-  <div class="card">
-    <div class="grid">
-      <label>
-        <span>Step 1 — Enter Your Name</span>
-        <input id="name" type="text" placeholder="e.g., Mishra" maxlength="40">
-      </label>
-      <div class="btn-box">
-        <button id="preview" class="btn-ghost" type="button">Preview</button>
-        <button id="download" class="btn" type="button">Download</button>
-      </div>
-    </div>
-
-    <div class="canvas-box">
-      <canvas id="c" width="1600" height="1147"></canvas>
-      <div class="hint">Your name will appear here on the certificate.</div>
-    </div>
-
-    <footer>Made with ❤️ for 15 August.</footer>
-  </div>
-</main>
-
-<script src="bg.js"></script> 
-<script>
-  const canvas = document.getElementById('c');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const input = document.getElementById('name');
-
-  const NAME_Y_RATIO = 0.52;
-  const bg = new Image();
-
-  bg.onload = () => {
-    fitCanvasToBox();
-    render();
-  };
-  bg.src = BG_SRC;
-
-  function fitCanvasToBox() {
-    const box = document.querySelector('.canvas-box');
-    const maxWidth = box.clientWidth - 20;
-    const scale = maxWidth / bg.naturalWidth;
-    canvas.width = bg.naturalWidth * scale;
-    canvas.height = bg.naturalHeight * scale;
-  }
-
-  function fitFont(text, maxWidthPct = 0.55) {
-    const maxW = canvas.width * maxWidthPct;
-    let size = Math.round(canvas.width * 0.055);
-    ctx.font = `800 ${size}px Poppins, Arial, sans-serif`;
-    while (ctx.measureText(text).width > maxW && size > 18) {
-      size -= 2;
-      ctx.font = `800 ${size}px Poppins, Arial, sans-serif`;
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.9);
+      position: sticky;
+      top: 0;
+      z-index: 2;
     }
-    return size;
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: #0b3b91;
+      text-align: center;
+    }
+    .flag-side {
+    position: absolute;
+    top: 10px; 
+    width: 50px;
+    height: auto;
+    z-index: 1;
   }
 
-  function render() {
-    const name = (input.value || "Your Name").trim();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
-    const fontSize = fitFont(name);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#15306b";
-    ctx.font = `800 ${fontSize}px Poppins, Arial, sans-serif`;
-    const y = Math.round(canvas.height * NAME_Y_RATIO);
-    ctx.fillText(name, canvas.width / 2, y);
+  .flag-left {
+    left: 20px;
   }
 
-  document.getElementById('preview').addEventListener('click', render);
-  input.addEventListener('input', render);
+  .flag-right {
+    right: 20px;
+  }
 
-  document.getElementById('download').addEventListener('click', () => {
-    const name = (input.value || "Certificate").replace(/[^a-z0-9]+/gi, '-');
-    const a = document.createElement('a');
-    a.download = `tiranga-certificate-${name}.png`;
-    a.href = canvas.toDataURL('image/png');
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  });
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0b3b91;
+      margin-bottom: 8px;
+    }
+    .tagline {
+      font-size: 15px;
+      font-weight: 500;
+      color: #444;
+      background: rgba(255,255,255,0.7);
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.05);
+    }
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    label {
+      flex: 1 1 250px;
+      max-width: 400px;
+    }
+    label span {
+      display: block;
+      font-size: 12px;
+      color: #6b6b6b;
+      margin-bottom: 6px;
+    }
+    input[type=text] {
+      width: 100%;
+      padding: 14px 12px;
+      font-size: 16px;
+      border: 1px solid #e6dfcf;
+      border-radius: 10px;
+    }
+    input[type=text]:focus {
+      outline: none;
+      border-color: #0b3b91;
+      box-shadow: 0 0 0 3px rgba(11,59,145,.12);
+    }
+    .btn-box {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 100px;
+    }
+    .btn { background: #0b3b91; color: #fff; }
+    .btn-ghost { background: #fff; color: #0b3b91; border: 1px solid #cfd8ee; }
+    .canvas-box {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px dashed #e6dfcf;
+      border-radius: 12px;
+      background: #fbf7ee;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .canvas-box canvas {
+      max-width: 100%;
+      height: auto;
+    }
+    .hint { font-size: 12px; color: #777; }
+    footer { margin-top: 10px; font-size: 12px; color: #777; text-align: center; }
+    @media (max-width: 600px) {
+      h1 { font-size: 22px; }
+      .logo { font-size: 18px; }
+      .tagline { font-size: 13px; padding: 5px 10px; }
+      button { padding: 10px 14px; font-size: 14px; }
+    }
+  </style>
+  </head>
+  <body>
 
-  window.addEventListener('resize', () => {
-    fitCanvasToBox();
-    render();
-  });
-</script>
-</body>
-</html>
+  <img src="https://res.cloudinary.com/duqxqg7d0/image/upload/v1755249863/Pngtree_indian_flag_surrounded_by_flowers_20268549_b2djub.png" 
+      alt="Ashoka Chakra" 
+      class="chakra-side chakra-left">
+
+  <!-- Right Ashoka Chakra -->
+  <img src="https://res.cloudinary.com/duqxqg7d0/image/upload/v1755249863/Pngtree_indian_flag_surrounded_by_flowers_20268549_b2djub.png" 
+      alt="Ashoka Chakra" 
+      class="chakra-side chakra-right">
+
+  <nav>
+    <div class="logo">
+          <!-- Left Flag -->
+<img src="https://res.cloudinary.com/duqxqg7d0/image/upload/v1755250296/india-156013_1280_zja6ah.png" 
+     alt="Indian Flag" 
+     class="flag-side flag-left">
+      India's 79th Independence Day 
+      <!-- Right Flag -->
+    <img src="https://res.cloudinary.com/duqxqg7d0/image/upload/v1755250296/india-156013_1280_zja6ah.png" 
+     alt="Indian Flag" 
+     class="flag-side flag-right">
+    </div>
+  </nav>
+
+  <main>
+    <h1>🇮🇳 Har Ghar Tiranga 🇮🇳</h1>
+    <div class="tagline">Celebrate Independence Day! Enter your name and proudly download your personalized certificate.</div>
+    
+    <div class="card">
+      <div class="grid">
+        <label>
+          <span>Step 1 — Enter Your Name</span>
+          <input id="name" type="text" placeholder="Enter Your Name" maxlength="40">
+        </label>
+        <div class="btn-box">
+          <button id="preview" class="btn-ghost" type="button">Preview</button>
+          <button id="download" class="btn" type="button">Download</button>
+        </div>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="c"></canvas>
+        <div class="hint">Your name will appear here on the certificate.</div>
+      </div>
+
+      <footer>Made with ❤️ for 15 August - by 
+        <a href="https://www.linkedin.com/in/pravesh-mishra-42802b222/" target="_blank" style="color: #0b3b91; text-decoration: none; font-weight: 600;">
+          Pravesh Mishra
+        </a>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Your certificate background image base64 or URL
+    const BG_SRC = "./Certificate.jpeg"; // Replace with your image path
+    
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+    const input = document.getElementById('name');
+    const NAME_Y_RATIO = 0.52;
+    const bg = new Image();
+
+    bg.onload = () => {
+      // Keep full resolution for downloads
+      canvas.width = bg.naturalWidth;
+      canvas.height = bg.naturalHeight;
+      fitCanvasToBox();
+      render();
+    };
+    bg.src = BG_SRC;
+
+    function fitCanvasToBox() {
+      const maxWidth = document.querySelector('.canvas-box').clientWidth - 20;
+      canvas.style.width = maxWidth + "px";
+      canvas.style.height = "auto";
+    }
+
+    function fitFont(text, maxWidthPct = 0.55) {
+      const maxW = canvas.width * maxWidthPct;
+      let size = Math.round(canvas.width * 0.055);
+      ctx.font = `800 ${size}px Poppins, Arial, sans-serif`;
+      while (ctx.measureText(text).width > maxW && size > 18) {
+        size -= 2;
+        ctx.font = `800 ${size}px Poppins, Arial, sans-serif`;
+      }
+      return size;
+    }
+
+    function render() {
+      const name = (input.value || "Your Name").trim();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bg, 0, 0, canvas.width, canvas.height);
+      const fontSize = fitFont(name);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#15306b";
+      ctx.font = `800 ${fontSize}px Poppins, Arial, sans-serif`;
+      ctx.fillText(name, canvas.width / 2, canvas.height * NAME_Y_RATIO);
+    }
+
+    document.getElementById('preview').addEventListener('click', render);
+    input.addEventListener('input', render);
+
+    document.getElementById('download').addEventListener('click', () => {
+      const name = (input.value || "Certificate").replace(/[^a-z0-9]+/gi, '-');
+      const a = document.createElement('a');
+      a.download = `tiranga-certificate-${name}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+
+    window.addEventListener('resize', fitCanvasToBox);
+  </script>
+  </body>
+  </html>
